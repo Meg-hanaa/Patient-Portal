@@ -1,0 +1,197 @@
+<style>
+  .login-page-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: -8px; /* Counteract default body margin */
+  }
+
+  .left-column {
+    flex-basis: 50%;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .right-column {
+    flex-basis: 50%;
+    background-image: linear-gradient(135deg, #f4c0ff 0%, #ffc0cb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: black; /* Changed from white to black */
+    text-align: center;
+  }
+
+  .login-form-container {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(135deg, #f4c0ff 0%, #ffc0cb 100%);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    color: black; /* Set default text color to black */
+  }
+
+  .login-form-container h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: black;
+  }
+
+  .login-form-container p {
+    font-size: 14px;
+    color: black;
+    margin-bottom: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    color: black; /* Changed from #555 to black for better visibility */
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffa7b6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .login-btn:hover {
+    background-color: #ff8da1;
+  }
+
+  .right-column-content h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+
+  .right-column-content p {
+    font-size: 16px;
+    opacity: 0.8;
+    color: black;
+  }
+
+  .icon-wheel {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .icon-circle {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-item {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    --angle: calc(var(--i) * 45deg);
+    transform: rotate(var(--angle)) translate(120px) rotate(calc(-1 * var(--angle)));
+  }
+
+  .icon-item img {
+    width: 100%;
+    opacity: 0.7;
+  }
+
+  .error-message {
+    color: #d9534f;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+</style>
+
+<div class="login-page-wrapper">
+  <div class="right-column">
+    <div class="icon-wheel">
+      <div class="icon-item" style="--i:0;"><img src="https://img.icons8.com/ios-filled/50/000000/stethoscope.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:1;"><img src="https://img.icons8.com/ios-filled/50/000000/pills.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:2;"><img src="https://img.icons8.com/ios-filled/50/000000/heart-with-pulse.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:3;"><img src="https://img.icons8.com/ios-filled/50/000000/syringe.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:4;"><img src="https://img.icons8.com/ios-filled/50/000000/microscope.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:5;"><img src="https://img.icons8.com/ios-filled/50/000000/hospital-bed.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:6;"><img src="https://img.icons8.com/ios-filled/50/000000/ambulance.png" alt="icon"/></div>
+      <div class="icon-item" style="--i:7;"><img src="https://img.icons8.com/ios-filled/50/000000/caduceus.png" alt="icon"/></div>
+    </div>
+    <div class="right-column-content">
+      <h2>WELCOME</h2>
+      <p>Healthcare at its finest</p>
+    </div>
+  </div>
+
+  <div class="left-column">
+    <div class="login-form-container">
+      <h1>HOSPITAL PATIENT PORTAL</h1>
+      <p>Management Service</p>
+
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" [(ngModel)]="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" [(ngModel)]="password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

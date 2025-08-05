@@ -1,0 +1,38 @@
+# Root .gitignore for the entire project
+
+# General
+.DS_Store
+Thumbs.db
+
+# IDE and Editor
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+
+# Dependency directories
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/build/
+**/out/
+
+# Local development
+.cache/
+.temp/
+
+# Misc
+.vercel/
+.next/
+.nuxt/
+*.tsbuildinfo
